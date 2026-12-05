@@ -518,6 +518,22 @@ export default function Subscribe() {
 // submitting ada@example.org shows Sending, and then Subscribed ada@example.org
 ```
 
+`useActionState` takes your function and a starting state, and returns three things:
+
+- `message`, the current state: the starting value at first, then whatever your function last returned
+- `formAction`, a wrapped version of your function, to give to the form
+- `isPending`, which is `true` while the action is running
+
+React supplies both of your function's arguments: the current state, and the form's data. So the first time
+you submit the form, React calls `subscribe("", formData)` and sets `isPending`, and the button shows
+*Sending*. When the function has finished, what it returned becomes `message`, and React renders again.
+We don't use `previousMessage` here, but it must be there, so that `formData` comes second. You would
+use it to build on the last result, such as to count attempts.
+
+It's rather like a [reducer](#reducers-and-context): the old state and some input go in, and the new
+state comes out. Unlike a reducer, an action can be `async`, and can do things such as talking to a
+server.
+
 Two related hooks are worth knowing about:
 [useFormStatus](https://react.dev/reference/react-dom/hooks/useFormStatus) lets a component inside a
 form find out whether it's being submitted, and
