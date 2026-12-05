@@ -258,7 +258,10 @@ being to call them at the top level of your component.
 ### State is a Snapshot
 
 Within one render, a state variable never changes. Setting it affects the *next* render. If the new
-value depends on the old one, pass a function instead.
+value depends on the old one, pass a function instead. React queues the function and, when it processes
+the queue, calls it with the latest value of that state, including the results of any updates queued
+before it. What the function returns is the new value. So `setCount((c) => c + 1)` says: take whatever
+the value is by then, and add one. The argument, `c`, comes from React, not from the `count` variable.
 
 ```jsx
 // src/Snapshot.jsx
