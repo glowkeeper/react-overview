@@ -684,6 +684,20 @@ export default function Checklist() {
 }
 ```
 
+`useReducer` takes your reducer and a starting state, and returns the current state and a `dispatch`
+function. React creates `dispatch`, much as it creates the setting function that `useState` returns.
+When you tick the box:
+
+1. `onChange` calls `dispatch` with an action, `{ type: "toggled", id: "a" }`
+2. React queues the action
+3. React calls your reducer with the current state and that action
+4. The reducer returns a new array, in which that book's `read` is flipped
+5. React stores it and renders again, so the box is ticked
+
+You never call the reducer yourself here, and `dispatch` returns nothing. With `useState`, you tell React
+what the new state is. With a reducer, you tell it what happened, and the reducer works out the new
+state.
+
 A reducer is plain JavaScript, which makes it easy to read and to test. Like rendering, it must be pure.
 
 ### Context
